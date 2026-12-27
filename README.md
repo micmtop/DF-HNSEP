@@ -92,8 +92,6 @@ sf.write("noise.wav", noise, 44100)
   - 通道 `0` / `1` 分别为复数掩码的实部与虚部（已做 `tanh` 限幅）。
 - 复数相乘得到谐波频谱 `H = spec * mask` 后做 ISTFT 即得谐波波形；噪声可直接取输入波形与谐波波形之差 `noise = mix - harmonic`。
 
-若使用 `diffical-cli`，也可通过 `--hnsep <df_hnsep_fp32.onnx>` 或环境变量 `DIFFICAL_HNSEP` 直接指定本模型。
-
 ### 剪枝与导出代码
 
 模型对应的结构化剪枝、权重迁移与 ONNX 导出代码也已开源在仓库中（普通推理无需使用）：
