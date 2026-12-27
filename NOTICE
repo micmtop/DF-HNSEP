@@ -39,6 +39,9 @@ Third-party notices and acknowledgements
    - Based on the U-Net / ASPP / LSTM CascadedNet design from KUIELAB-MDX-Net and
      hifisampler (https://github.com/openhachimi/hifisampler, Apache License 2.0).
    - Network structure logic adapted from the reference CascadedNet implementation.
+   - `backend/vocoder/hnsep_nets.py` contains the reference CascadedNet network
+     definition adapted from yxlllc/vocal-remover (MIT License) and hifisampler
+     (Apache License 2.0); see file header and section 1 above.
 
 This project is an independent lightweight derivative and is not an official
 release of the upstream projects above.

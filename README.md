@@ -94,6 +94,16 @@ sf.write("noise.wav", noise, 44100)
 
 若使用 `diffical-cli`，也可通过 `--hnsep <df_hnsep_fp32.onnx>` 或环境变量 `DIFFICAL_HNSEP` 直接指定本模型。
 
+### 剪枝与导出代码
+
+模型对应的结构化剪枝、权重迁移与 ONNX 导出代码也已开源在仓库中（普通推理无需使用）：
+
+- `tools/hnsep_prune/model.py`：可配置宽度的 `PrunedCascadedNet` 与 `MaskExport` 包装器；
+- `tools/hnsep_prune/prune.py`：基于 `torch.fx` 的通道剪枝与权重热迁移；
+- `tools/hnsep_prune/train_distill.py`：剪枝微调与 ONNX 导出脚本（预设 `Light_4M` 即本仓库发布结构）。
+
+详细用法见 [`tools/hnsep_prune/README.md`](tools/hnsep_prune/README.md)。
+
 ---
 
 ## 4. 许可证与鸣谢
